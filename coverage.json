@@ -1,0 +1,70 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-26T13:45:23.378Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 3,
+    "implemented": 2,
+    "items": [
+      {
+        "id": "REQ-12",
+        "summary": "Remove any admin role-assignment call from the regular user login and registration flow in the backend. The role-assignment function must only execute when the caller is the designated admin principal. Regular users logging in via Internet Identity must never trigger an admin-only function, so the 'Unauthorized: Only admins can assign user roles' error banner must not appear for non-admin users.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/ProfileSetupModal.tsx",
+          "frontend/src/hooks/useQueries.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/ProfileSetupModal.tsx",
+          "frontend/src/hooks/useQueries.ts",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-13",
+        "summary": "Make the referral code field truly optional in the backend registration logic. When a user registers without providing a referral code, the backend must create a clean user profile with no referrer set (null/empty referrer), store it successfully, and return a valid profile to the frontend. No error or broken state should occur due to an absent referral code.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-14",
+        "summary": "Fix the frontend dashboard loading sequence so that after registration completes (with or without a referral code), the ProfileSetupModal closes cleanly and the DashboardPage renders fully without broken state. Ensure all dashboard data queries (wallet balance, check-in status, profile) are invalidated and refetched after successful registration so the dashboard reflects the newly registered user immediately.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/ProfileSetupModal.tsx",
+          "frontend/src/hooks/useQueries.ts",
+          "frontend/src/pages/DashboardPage.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/components/dashboard/DailyCheckInCard.tsx",
+          "frontend/src/components/wallet/WalletBalanceCard.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/ProfileSetupModal.tsx",
+          "frontend/src/hooks/useQueries.ts",
+          "frontend/src/App.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/README.md",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/App.tsx",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/pages/ProfileSetupModal.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

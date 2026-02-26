@@ -1,0 +1,83 @@
+{
+  "kind": "build_request",
+  "title": "Fix unauthorized error on login and dashboard load failure without referral code",
+  "projectName": "TaskGrow",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-12",
+      "text": "Remove any admin role-assignment call from the regular user login and registration flow in the backend. The role-assignment function must only execute when the caller is the designated admin principal. Regular users logging in via Internet Identity must never trigger an admin-only function, so the 'Unauthorized: Only admins can assign user roles' error banner must not appear for non-admin users.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-6",
+          "msg-8"
+        ],
+        "quotes": [
+          "Unauthorized: Only admins can assign user roles error banner fires immediately on login for regular users — admin role-assignment call should not be in the normal login/registration flow",
+          "Removing the admin role-assignment call from the regular user login/registration flow"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A regular user logging in with Internet Identity sees no 'Unauthorized' error banner at any point during or after login.",
+        "The admin role-assignment backend function is only callable by the designated admin principal and returns an authorization error to all others without surfacing it as a UI banner for regular users.",
+        "The frontend login/registration flow does not call any admin-only backend function for regular users."
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Make the referral code field truly optional in the backend registration logic. When a user registers without providing a referral code, the backend must create a clean user profile with no referrer set (null/empty referrer), store it successfully, and return a valid profile to the frontend. No error or broken state should occur due to an absent referral code.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-6",
+          "msg-8"
+        ],
+        "quotes": [
+          "Dashboard fails to load properly after registration without a referral code — referral code must be truly optional with no broken state when absent",
+          "Making referral code truly optional so the dashboard loads cleanly when no referral code is provided"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A user who submits the registration form with no referral code is registered successfully with a null/absent referrer in their profile.",
+        "No error is thrown or returned by the backend when the referral code field is empty or omitted.",
+        "Referral chain and milestone tracking logic gracefully handles the case of a user with no referrer without crashing or returning an error state."
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Fix the frontend dashboard loading sequence so that after registration completes (with or without a referral code), the ProfileSetupModal closes cleanly and the DashboardPage renders fully without broken state. Ensure all dashboard data queries (wallet balance, check-in status, profile) are invalidated and refetched after successful registration so the dashboard reflects the newly registered user immediately.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6",
+          "msg-8"
+        ],
+        "quotes": [
+          "Dashboard fails to load properly after registration without a referral code",
+          "registration modal completes ('Start Earning' is pressed), but the dashboard state breaks"
+        ]
+      },
+      "acceptanceCriteria": [
+        "After pressing 'Start Earning' with no referral code entered, the modal closes and the full dashboard (wallet balance, daily check-in card, quick actions) renders without errors.",
+        "After pressing 'Start Earning' with a referral code entered, the modal closes and the dashboard renders correctly with referral data populated.",
+        "No stale or undefined query state is visible on the dashboard after registration completes.",
+        "The 'Unauthorized' error toast/banner does not appear at any point during the registration or post-registration dashboard load."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not change the wallet, referral milestone, ad task, affiliate task, check-in, or withdrawal logic — only fix the login/registration admin call and referral-optional handling.",
+    "Do not modify any files under frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, or frontend/src/components/ui."
+  ],
+  "nonGoals": [
+    "Adding new features or UI pages.",
+    "Changing the admin dashboard access control beyond removing the misplaced role-assignment call from the regular user flow.",
+    "Modifying referral milestone bonus award logic.",
+    "Fraud detection rule changes."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

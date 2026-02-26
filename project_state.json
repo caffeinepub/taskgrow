@@ -1,0 +1,204 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "TaskGrow is a legal task and reward earning PWA (Android-compatible Progressive Web App) with Internet Identity login, a 10-level referral milestone bonus system, wallet system, timer-based ad simulation tasks, manual affiliate task proof submission, daily check-in rewards, mock UPI withdrawal system, admin dashboard, and fraud detection. UI supports dark/light mode. No deposit-based earning model.",
+  "architectural_notes": [
+    "Auth: Internet Identity (no SMS OTP); passkey/Google/Apple/Microsoft login only",
+    "Ad integration: timer-based simulation for now; real web ad network to be added later",
+    "Platform: mobile-responsive PWA (not native Android APK)",
+    "Withdrawals: mock system — users submit UPI ID, admin manually processes payouts",
+    "Referral bonuses: one-time milestone rewards triggered when required member count per level is met",
+    "Affiliate tasks: manual proof submission (screenshot or link), admin approval required"
+  ],
+  "known_issues": [
+    "Bug: 'Unauthorized: Only admins can assign user roles' error banner fires immediately on login for regular users — admin role-assignment call should not be in the normal login/registration flow",
+    "Bug: Dashboard fails to load properly after registration without a referral code — referral code must be truly optional with no broken state when absent"
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-implement-internet-identity-authentication-so-users-can-log-in-and-log-out-using-passkey-google-apple-microsoft-via-the-internet-identity-provider-persist-the-authenticated-user-s-principal-as-their-account-identifier",
+      "title": "Implement Internet Identity authentication so users can log in and log out using passkey/Google/Apple/Microsoft via the Internet Identity provider. Persist the authenticated user's principal as their account identifier.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-10-level-deep-referral-system-each-user-gets-a-unique-referral-code-link-when-a-new-user-registers-via-a-referral-link-the-referrer-is-recorded-as-the-direct-sponsor-and-the-upline-chain-up-to-10-levels-is-stored-one-time-milestone-bonuses-are-awarded-to-a-user-s-wallet-automatically-when-they-reach-the-required-number-of-members-at-each-level-direct-referral-bonus-10-000-1-direct-member-level-1-1-00-000-10-members-level-2-2-00-000-20-members-level-3-3-00-000-30-members-level-4-4-00-000-40-members-level-5-5-00-000-50-members-level-6-6-00-000-60-members-level-7-7-00-000-70-members-level-8-8-00-000-80-members-level-9-9-00-000-90-members-level-10-10-00-000-100-members-each-milestone-bonus-is-awarded-only-once-per-user-per-level",
+      "title": "Implement a 10-level deep referral system. Each user gets a unique referral code/link. When a new user registers via a referral link, the referrer is recorded as the direct sponsor and the upline chain (up to 10 levels) is stored. One-time milestone bonuses are awarded to a user's wallet automatically when they reach the required number of members at each level: Direct Referral Bonus ₹10,000 (1 direct member), Level 1 ₹1,00,000 (10 members), Level 2 ₹2,00,000 (20 members), Level 3 ₹3,00,000 (30 members), Level 4 ₹4,00,000 (40 members), Level 5 ₹5,00,000 (50 members), Level 6 ₹6,00,000 (60 members), Level 7 ₹7,00,000 (70 members), Level 8 ₹8,00,000 (80 members), Level 9 ₹9,00,000 (90 members), Level 10 ₹10,00,000 (100 members). Each milestone bonus is awarded only once per user per level.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-an-in-app-wallet-system-each-user-has-a-wallet-balance-in-inr-wallet-balance-increases-when-a-milestone-referral-bonus-is-awarded-an-ad-task-is-completed-an-affiliate-task-is-approved-or-a-daily-check-in-reward-is-claimed-wallet-balance-is-deducted-when-a-withdrawal-request-is-approved-by-the-admin-display-the-current-wallet-balance-prominently-on-the-user-dashboard",
+      "title": "Implement an in-app wallet system. Each user has a wallet balance (in INR ₹). Wallet balance increases when: a milestone referral bonus is awarded, an ad task is completed, an affiliate task is approved, or a daily check-in reward is claimed. Wallet balance is deducted when a withdrawal request is approved by the admin. Display the current wallet balance prominently on the user dashboard.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-timer-based-ad-simulation-task-users-navigate-to-the-watch-ads-section-and-start-a-simulated-ad-view-a-countdown-timer-e-g-30-seconds-runs-while-showing-a-placeholder-ad-panel-once-the-timer-completes-a-fixed-reward-e-g-5-per-ad-view-is-credited-to-the-user-s-wallet-limit-the-number-of-ad-tasks-a-user-can-complete-per-day-e-g-10-per-day",
+      "title": "Implement a timer-based ad simulation task. Users navigate to the 'Watch Ads' section and start a simulated ad view. A countdown timer (e.g., 30 seconds) runs while showing a placeholder ad panel. Once the timer completes, a fixed reward (e.g., ₹5 per ad view) is credited to the user's wallet. Limit the number of ad tasks a user can complete per day (e.g., 10 per day).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-manual-affiliate-task-submission-system-users-browse-a-list-of-available-affiliate-tasks-title-description-reward-amount-proof-type-required-to-complete-a-task-the-user-submits-a-proof-url-link-or-describes-their-screenshot-submission-the-submission-is-stored-with-status-pending-admin-reviews-and-approves-or-rejects-it-from-the-admin-dashboard-upon-approval-the-reward-is-credited-to-the-user-s-wallet",
+      "title": "Implement a manual affiliate task submission system. Users browse a list of available affiliate tasks (title, description, reward amount, proof type required). To complete a task, the user submits a proof URL (link) or describes their screenshot submission. The submission is stored with status 'Pending'. Admin reviews and approves or rejects it from the admin dashboard. Upon approval, the reward is credited to the user's wallet.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-daily-check-in-reward-system-users-can-claim-one-check-in-reward-per-calendar-day-award-a-fixed-daily-reward-e-g-10-to-the-user-s-wallet-show-a-check-in-streak-counter-and-next-available-check-in-time-prevent-double-claiming-on-the-same-day",
+      "title": "Implement a daily check-in reward system. Users can claim one check-in reward per calendar day. Award a fixed daily reward (e.g., ₹10) to the user's wallet. Show a check-in streak counter and next available check-in time. Prevent double-claiming on the same day.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-mock-upi-withdrawal-system-users-can-submit-a-withdrawal-request-by-entering-their-upi-id-and-the-desired-amount-minimum-withdrawal-threshold-enforced-e-g-500-the-request-is-saved-with-status-pending-and-the-requested-amount-is-held-reserved-from-the-wallet-balance-admin-reviews-and-marks-requests-as-approved-triggers-wallet-deduction-or-rejected-releases-the-hold-users-can-see-the-status-of-their-withdrawal-requests",
+      "title": "Implement a mock UPI withdrawal system. Users can submit a withdrawal request by entering their UPI ID and the desired amount (minimum withdrawal threshold enforced, e.g., ₹500). The request is saved with status 'Pending' and the requested amount is held/reserved from the wallet balance. Admin reviews and marks requests as 'Approved' (triggers wallet deduction) or 'Rejected' (releases the hold). Users can see the status of their withdrawal requests.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-comprehensive-admin-dashboard-accessible-only-to-a-designated-admin-principal-the-dashboard-must-include-user-management-list-all-users-view-profile-wallet-balance-referral-tree-withdrawal-processing-list-and-process-pending-upi-withdrawal-requests-affiliate-task-management-create-edit-delete-affiliate-tasks-review-and-approve-reject-proof-submissions-referral-tree-viewer-visualize-a-user-s-downline-tree-fraud-detection-flags-panel-list-flagged-accounts-with-reason",
+      "title": "Build a comprehensive Admin Dashboard accessible only to a designated admin principal. The dashboard must include: User Management (list all users, view profile, wallet balance, referral tree), Withdrawal Processing (list and process pending UPI withdrawal requests), Affiliate Task Management (create/edit/delete affiliate tasks, review and approve/reject proof submissions), Referral Tree Viewer (visualize a user's downline tree), Fraud Detection Flags panel (list flagged accounts with reason).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-legal-disclaimer-page-accessible-from-all-screens-footer-link-the-disclaimer-must-clearly-state-this-is-not-a-deposit-based-earning-scheme-rewards-are-subject-to-task-completion-and-admin-verification-the-platform-does-not-guarantee-income-and-users-must-comply-with-applicable-laws-also-show-a-brief-disclaimer-banner-on-the-user-dashboard",
+      "title": "Add a Legal Disclaimer page accessible from all screens (footer link). The disclaimer must clearly state: this is not a deposit-based earning scheme, rewards are subject to task completion and admin verification, the platform does not guarantee income, and users must comply with applicable laws. Also show a brief disclaimer banner on the user dashboard.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-cohesive-dark-light-mode-ui-with-a-modern-trust-inspiring-visual-theme-using-deep-green-and-gold-as-primary-brand-colors-clean-sans-serif-typography-card-based-layout-and-a-mobile-first-responsive-pwa-design-include-a-dark-light-mode-toggle-in-the-app-header-configure-pwa-manifest-and-service-worker-basics-so-the-app-is-installable-on-android",
+      "title": "Apply a cohesive dark/light mode UI with a modern, trust-inspiring visual theme using deep green and gold as primary brand colors, clean sans-serif typography, card-based layout, and a mobile-first responsive PWA design. Include a dark/light mode toggle in the app header. Configure PWA manifest and service worker basics so the app is installable on Android.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-remove-any-admin-role-assignment-call-from-the-regular-user-login-and-registration-flow-in-the-backend-the-role-assignment-function-must-only-execute-when-the-caller-is-the-designated-admin-principal-regular-users-logging-in-via-internet-identity-must-never-trigger-an-admin-only-function-so-the-unauthorized-only-admins-can-assign-user-roles-error-banner-must-not-appear-for-non-admin-users",
+      "title": "Remove any admin role-assignment call from the regular user login and registration flow in the backend. The role-assignment function must only execute when the caller is the designated admin principal. Regular users logging in via Internet Identity must never trigger an admin-only function, so the 'Unauthorized: Only admins can assign user roles' error banner must not appear for non-admin users.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-frontend-dashboard-loading-sequence-so-that-after-registration-completes-with-or-without-a-referral-code-the-profilesetupmodal-closes-cleanly-and-the-dashboardpage-renders-fully-without-broken-state-ensure-all-dashboard-data-queries-wallet-balance-check-in-status-profile-are-invalidated-and-refetched-after-successful-registration-so-the-dashboard-reflects-the-newly-registered-user-immediately",
+      "title": "Fix the frontend dashboard loading sequence so that after registration completes (with or without a referral code), the ProfileSetupModal closes cleanly and the DashboardPage renders fully without broken state. Ensure all dashboard data queries (wallet balance, check-in status, profile) are invalidated and refetched after successful registration so the dashboard reflects the newly registered user immediately.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Internet Identity (passkey/Google/Apple/Microsoft) login",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "10-level referral system with one-time milestone bonuses (₹10,000 direct up to ₹10,00,000 at level 10, unlocked by member count)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "In-app wallet system with balance tracking",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Timer-based ad simulation task (watch timer → earn reward)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Manual affiliate task submission with screenshot/link proof verification",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Daily check-in reward system",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Mock UPI withdrawal system: users submit UPI ID, admin manually processes payouts",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Admin dashboard: user management, withdrawal processing, task approval, referral tree viewer",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Rule-based fraud detection system (suspicious referral patterns, rapid reward claims, duplicate accounts)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Legal disclaimer page (no deposit-based earning, rewards subject to task completion)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Dark/light mode toggle and mobile-responsive PWA UI",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-20",
+      "summary": "Implement a rule-based fraud detection system. Automatically flag user accounts that trigger any of the following rules: more than 3 referral signups within 10 minutes from the same account, more than the allowed number of ad task completions per day, multiple accounts sharing suspicious patterns (e.g., same referral chain with no organic activity). Flagged accounts are surfaced in the admin fraud panel with the triggering rule noted.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-22",
+      "summary": "Make the referral code field truly optional in the backend registration logic. When a user registers without providing a referral code, the backend must create a clean user profile with no referrer set (null/empty referrer), store it successfully, and return a valid profile to the frontend. No error or broken state should occur due to an absent referral code.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "TaskGrow",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

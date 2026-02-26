@@ -1,0 +1,47 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-remove-any-admin-role-assignment-call-from-the-regular-user-login-and-registration-flow-in-the-backend-the-role-assignment-function-must-only-execute-when-the-caller-is-the-designated-admin-principal-regular-users-logging-in-via-internet-identity-must-never-trigger-an-admin-only-function-so-the-unauthorized-only-admins-can-assign-user-roles-error-banner-must-not-appear-for-non-admin-users",
+      "featureTitle": "Remove any admin role-assignment call from the regular user login and registration flow in the backend. The role-assignment function must only execute when the caller is the designated admin principal. Regular users logging in via Internet Identity must never trigger an admin-only function, so the 'Unauthorized: Only admins can assign user roles' error banner must not appear for non-admin users.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/pages/ProfileSetupModal.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-fix-the-frontend-dashboard-loading-sequence-so-that-after-registration-completes-with-or-without-a-referral-code-the-profilesetupmodal-closes-cleanly-and-the-dashboardpage-renders-fully-without-broken-state-ensure-all-dashboard-data-queries-wallet-balance-check-in-status-profile-are-invalidated-and-refetched-after-successful-registration-so-the-dashboard-reflects-the-newly-registered-user-immediately",
+      "featureTitle": "Fix the frontend dashboard loading sequence so that after registration completes (with or without a referral code), the ProfileSetupModal closes cleanly and the DashboardPage renders fully without broken state. Ensure all dashboard data queries (wallet balance, check-in status, profile) are invalidated and refetched after successful registration so the dashboard reflects the newly registered user immediately.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/pages/ProfileSetupModal.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

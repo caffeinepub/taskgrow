@@ -1,0 +1,74 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Fix unauthorized error on login and dashboard load failure without referral code",
+  "requirements": [
+    {
+      "id": "REQ-12",
+      "summary": "Remove admin role-assignment call from regular user login/registration flow in the frontend",
+      "acceptanceCriteria": [
+        "A regular user logging in with Internet Identity sees no 'Unauthorized' error banner at any point during or after login.",
+        "The frontend login/registration flow does not call any admin-only backend function for regular users."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ProfileSetupModal.tsx",
+          "operation": "modify",
+          "description": "Remove any call to assignCallerUserRole or assignUserRole from the registration submission handler. Ensure the modal only calls registerUser with username and optional referral code, without triggering any admin-only backend functions."
+        },
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Review all mutation hooks (especially useRegisterUser) to ensure they do not include calls to assignCallerUserRole or assignUserRole. If any post-registration logic inadvertently triggers admin functions, remove those calls so regular users never invoke admin-only capabilities."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Ensure the authentication state management does not trigger any admin role-assignment calls during the login flow. Verify that after Internet Identity login completes, no admin-only backend function is invoked before profile setup or dashboard rendering."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Fix frontend dashboard loading sequence so it renders fully after registration with or without referral code",
+      "acceptanceCriteria": [
+        "After pressing 'Start Earning' with no referral code entered, the modal closes and the full dashboard (wallet balance, daily check-in card, quick actions) renders without errors.",
+        "After pressing 'Start Earning' with a referral code entered, the modal closes and the dashboard renders correctly with referral data populated.",
+        "No stale or undefined query state is visible on the dashboard after registration completes.",
+        "The 'Unauthorized' error toast/banner does not appear at any point during the registration or post-registration dashboard load."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ProfileSetupModal.tsx",
+          "operation": "modify",
+          "description": "After successful registration (useRegisterUser mutation succeeds), explicitly invalidate all dashboard-related queries (currentUserProfile, walletBalance, checkInStreak, referralMilestones) using queryClient.invalidateQueries. Ensure the modal closes cleanly by resetting any local form state and allowing the parent App.tsx to re-render with the updated profile state. Pass an empty string (not null) for referralCode when the input is blank to match backend expectations."
+        },
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "In the useRegisterUser mutation's onSuccess callback, add queryClient.invalidateQueries for all keys that depend on user profile existence: ['currentUserProfile'], ['walletBalance'], ['checkInStreak'], ['referralMilestones']. This ensures all dashboard queries refetch immediately after registration completes, preventing stale or broken state from being displayed."
+        },
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "modify",
+          "description": "Add loading and error state guards at the top of the component for all critical queries (useGetCallerUserProfile, useWalletBalance, useCheckInStreak). If any query is loading or returns an error, display a loading spinner or error message instead of rendering partial dashboard content. This prevents the dashboard from rendering in a broken state when data is not yet available or when the backend returns an error."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "After the ProfileSetupModal is closed (userProfile is no longer null), ensure the router immediately navigates to or re-renders the DashboardPage. Verify that the conditional rendering logic correctly waits for userProfile to be fetched and does not flash the profile setup modal when registration completes. Add a check to prevent showing the 'Unauthorized' error banner for regular user operations by filtering out authorization trap errors that are not relevant to the current user's role."
+        },
+        {
+          "path": "frontend/src/components/dashboard/DailyCheckInCard.tsx",
+          "operation": "modify",
+          "description": "Ensure the check-in card component handles the case where checkInStreak query is still loading or has not yet been fetched after registration. Display a loading state or disable the 'Check In' button until the query returns valid data. This prevents rendering errors when the dashboard loads immediately after registration."
+        },
+        {
+          "path": "frontend/src/components/wallet/WalletBalanceCard.tsx",
+          "operation": "modify",
+          "description": "Add a loading state guard to the wallet balance card. If the walletBalance query is still fetching or undefined, display a skeleton or loading placeholder instead of trying to format an undefined balance value. This prevents the card from showing 'undefined' or crashing when the dashboard loads before wallet data is available."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* TaskGrow Light Theme - Deep Green + Gold */
+    --background: 0.97 0.008 120;
+    --foreground: 0.18 0.04 145;
+
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.04 145;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.04 145;
+
+    --primary: 0.35 0.12 155;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.93 0.025 120;
+    --secondary-foreground: 0.25 0.08 150;
+
+    --muted: 0.93 0.015 120;
+    --muted-foreground: 0.52 0.04 145;
+
+    --accent: 0.78 0.14 85;
+    --accent-foreground: 0.15 0.04 145;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.88 0.025 130;
+    --input: 0.88 0.025 130;
+    --ring: 0.35 0.12 155;
+
+    --success: 0.55 0.15 155;
+    --success-foreground: 0.98 0 0;
+
+    --gold: 0.78 0.14 85;
+    --gold-foreground: 0.15 0.04 145;
+
+    --chart-1: 0.55 0.15 155;
+    --chart-2: 0.78 0.14 85;
+    --chart-3: 0.65 0.18 30;
+    --chart-4: 0.5 0.12 200;
+    --chart-5: 0.7 0.1 100;
+
+    --sidebar: 0.25 0.09 155;
+    --sidebar-foreground: 0.95 0.02 120;
+    --sidebar-primary: 0.78 0.14 85;
+    --sidebar-primary-foreground: 0.15 0.04 145;
+    --sidebar-accent: 0.32 0.1 155;
+    --sidebar-accent-foreground: 0.95 0.02 120;
+    --sidebar-border: 0.32 0.1 155;
+    --sidebar-ring: 0.78 0.14 85;
+  }
+
+  .dark {
+    --background: 0.13 0.03 155;
+    --foreground: 0.95 0.015 120;
+
+    --card: 0.18 0.04 155;
+    --card-foreground: 0.95 0.015 120;
+
+    --popover: 0.2 0.05 155;
+    --popover-foreground: 0.95 0.015 120;
+
+    --primary: 0.78 0.14 85;
+    --primary-foreground: 0.13 0.03 155;
+
+    --secondary: 0.22 0.06 155;
+    --secondary-foreground: 0.9 0.02 120;
+
+    --muted: 0.22 0.05 155;
+    --muted-foreground: 0.62 0.04 145;
+
+    --accent: 0.78 0.14 85;
+    --accent-foreground: 0.13 0.03 155;
+
+    --destructive: 0.65 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.28 0.07 155;
+    --input: 0.28 0.07 155;
+    --ring: 0.78 0.14 85;
+
+    --success: 0.55 0.15 155;
+    --success-foreground: 0.98 0 0;
+
+    --gold: 0.78 0.14 85;
+    --gold-foreground: 0.13 0.03 155;
+
+    --chart-1: 0.55 0.15 155;
+    --chart-2: 0.78 0.14 85;
+    --chart-3: 0.65 0.18 30;
+    --chart-4: 0.5 0.12 200;
+    --chart-5: 0.7 0.1 100;
+
+    --sidebar: 0.16 0.04 155;
+    --sidebar-foreground: 0.95 0.015 120;
+    --sidebar-primary: 0.78 0.14 85;
+    --sidebar-primary-foreground: 0.13 0.03 155;
+    --sidebar-accent: 0.22 0.06 155;
+    --sidebar-accent-foreground: 0.95 0.015 120;
+    --sidebar-border: 0.25 0.07 155;
+    --sidebar-ring: 0.78 0.14 85;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .text-gold {
+    color: oklch(var(--gold));
+  }
+  .bg-gold {
+    background-color: oklch(var(--gold));
+  }
+  .border-gold {
+    border-color: oklch(var(--gold));
+  }
+  .text-success {
+    color: oklch(var(--success));
+  }
+  .bg-success {
+    background-color: oklch(var(--success));
+  }
+  .gradient-brand {
+    background: linear-gradient(135deg, oklch(0.35 0.12 155), oklch(0.25 0.09 155));
+  }
+  .gradient-gold {
+    background: linear-gradient(135deg, oklch(0.78 0.14 85), oklch(0.68 0.16 75));
+  }
+  .card-hover {
+    @apply transition-all duration-200 hover:shadow-md hover:-translate-y-0.5;
+  }
+}
